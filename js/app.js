@@ -18,6 +18,9 @@ const fmt = s => { if (!isFinite(s) || s < 0) return '0:00'; s = Math.round(s); 
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 const lead = a => String(a || '').split(/\s*(?:,|&|\bfeat\.?\s|\bft\.?\s|\sx\s)\s*/i)[0].trim() || String(a || '');
 const clean = t => String(t || '').replace(/\s*[([](?:feat|ft|with)\.?\s[^)\]]*[)\]]/ig, '').trim();
+const mvTag = s => s.new ? '<small class="mv n" title="New this day">NEW</small>'
+  : typeof s.mv !== 'number' ? '' : s.mv > 0 ? `<small class="mv up" title="Up ${s.mv}">\u25b2${s.mv}</small>`
+  : s.mv < 0 ? `<small class="mv dn" title="Down ${-s.mv}">\u25bc${-s.mv}</small>` : '<small class="mv" title="Same place">\u2013</small>';
 const art = (s, n) => s && s.art ? s.art.replace(/\{s\}/g, n) : '';
 
 /* a sleeve drawn from the song's name, used when artwork can't load */
@@ -75,7 +78,7 @@ function render(list, kind, empty) {
   $('#more').hidden = !(kind === 'chart' && !full && chart.length > 25);
   if (!list.length) { $('#list').innerHTML = `<li class="empty">${esc(empty || 'Nothing here.')}</li>`; return; }
   $('#list').innerHTML = list.map((s, i) => `<li class="row${cur && s.id === cur.id ? ' on' : ''}${isPlaying(s) ? ' playing' : ''}" data-i="${i}">
-<span class="rk">${i + 1}</span><div class="cv">${img(s, 120)}<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<span class="rk">${i + 1}${kind === 'chart' ? mvTag(s) : ''}</span><div class="cv">${img(s, 120)}<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
 <div class="tx"><b>${esc(s.t)}${s.x ? '<i class="e" title="Explicit">E</i>' : ''}</b><span>${esc(s.a)}${s.al ? ' · ' + esc(s.al) : ''}</span></div>
 <span class="len">${s.ms ? fmt(s.ms / 1000) : ''}</span>
 <button class="pb" type="button" data-act="pv" aria-label="Preview ${esc(s.t)}">${isPlaying(s) ? IC.pause : IC.play}</button>
@@ -163,6 +166,8 @@ function select(s, open) {
   $('#npt').textContent = s.t;
   $('#npa').textContent = s.a; $('#npa').dataset.q = lead(s.a);
   $('#npf').textContent = [s.al, (s.rel || '').slice(0, 4), s.g].filter(Boolean).join(' · ');
+  const hist = s.sc === cc && s.days > 1 && ccName ? `Peak No. ${s.peak} \u00b7 ${s.days} days in ${ccName}\u2019s top 100` : '';
+  $('#nph').textContent = hist; $('#nph').hidden = !hist;
   $('#svc').innerHTML = services(s).map(([n, u, h, d]) => `<a href="${esc(u)}" target="_blank" rel="noopener"${d ? ' class="direct"' : ''}><b>${n}</b><span>${h}</span></a>`).join('');
   const ew = $('#embedw'); ew.hidden = !s.col; ew.querySelector('iframe')?.remove(); $('#npembed').hidden = false;
   keep(s); syncCard();

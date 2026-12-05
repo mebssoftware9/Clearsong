@@ -4,7 +4,7 @@
    COLOUR white ground, cobalt band, ink, lemon for play and the current song
    TYPE Archivo expanded 800 for the name, ranks and headings, Archivo for text
    LAYOUT cobalt header with search; chart left, song card right (a sheet on phones); fixed player bar */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d18);--ink:light-dark(#0d1020,#eef0ff);--soft:light-dark(#575d78,#a7acc8);--line:light-dark(#e4e6f0,#252943);--card:light-dark(#f3f4fa,#151829);--band:light-dark(#2335ff,#1a239a);--blue:light-dark(#2335ff,#9aa5ff);--onblue:light-dark(#fff,#0b0d18);--lemon:#ffe14a;--field:light-dark(#ffffff,#0b0d18);--legal:light-dark(#ffe14a,#221f0c);--legalink:light-dark(#0d1020,#fff2a8);--barh:96px}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d18);--ink:light-dark(#0d1020,#eef0ff);--soft:light-dark(#575d78,#a7acc8);--line:light-dark(#e4e6f0,#252943);--card:light-dark(#f3f4fa,#151829);--band:light-dark(#2335ff,#1a239a);--blue:light-dark(#2335ff,#9aa5ff);--onblue:light-dark(#fff,#0b0d18);--lemon:#ffe14a;--down:light-dark(#d93a1a,#ff7a5c);--field:light-dark(#ffffff,#0b0d18);--legal:light-dark(#ffe14a,#221f0c);--legalink:light-dark(#0d1020,#fff2a8);--barh:96px}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -54,7 +54,11 @@ h1{font-size:clamp(32px,5.4vw,52px);margin:0 0 12px;max-width:15ch;text-wrap:bal
 .search .rk{display:none}
 .row:hover,.row.on{background:var(--card)}
 .row.on .tx b{color:var(--blue)}
-.rk{font-stretch:112%;font-weight:800;font-size:22px;text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+.rk{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-stretch:112%;font-weight:800;font-size:22px;line-height:1.05;color:var(--soft);font-variant-numeric:tabular-nums}
+.mv{font-size:13px;font-weight:700;font-stretch:100%;letter-spacing:0;white-space:nowrap;color:var(--soft)}
+.mv.up{color:var(--blue)}
+.mv.dn{color:var(--down)}
+.mv.n{color:#0d1020;background:var(--lemon);border-radius:4px;padding:0 4px}
 .row:nth-child(-n+3) .rk{color:var(--ink)}
 .cv{position:relative;width:56px;height:56px;border-radius:8px;overflow:hidden;background:var(--card)}
 .cv img,.cv svg{width:100%;height:100%;object-fit:cover}
@@ -163,7 +167,7 @@ footer p{margin:0 0 8px;max-width:80ch}
   .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px -16px 0;padding:0 16px}
   .chips::-webkit-scrollbar{display:none}
   .chips button,.chips span{flex:none}
-  .row{grid-template-columns:1.7em 52px minmax(0,1fr) 44px 44px;gap:10px;padding:9px 0}
+  .row{grid-template-columns:2.4em 52px minmax(0,1fr) 44px 44px;gap:10px;padding:9px 0}
   .search .row{grid-template-columns:52px minmax(0,1fr) 44px 44px}
   .rk{font-size:17px}
   .len{display:none}

@@ -13,6 +13,7 @@ Live site: https://clearsong-kappa.vercel.app/ (Vercel, redeploys on every push 
 - **Previews:** 30-second previews streamed from Apple, with a player bar, next/previous, and lock-screen controls on phones.
 - **Play the full song:** a direct link to the song on Apple Music, and search links for Audiomack, Boomplay, Spotify, YouTube, YouTube Music and Deezer. Apple Music's own player can also be opened in the page (subscribers hear the whole song).
 - **Keep it:** "Buy on iTunes" with the price in the visitor's country, where the iTunes Store sells it.
+- **Chart history:** every day's chart is saved, so each chart shows how songs moved since the day before (up, down, NEW), and each song shows its peak and days in the chart.
 - **Share:** each song has a link (`#song-<id>`) that opens straight to it.
 - Installs to a phone's home screen (web app manifest and icons).
 
@@ -33,14 +34,16 @@ No framework and no build step: one HTML page, one stylesheet, one script.
 index.html              the page
 css/app.css             styles (light and dark)
 js/app.js               charts, search, previews, song card, sharing
-data/charts/*.json      one chart per country, plus index.json
+data/charts/*.json      today's chart per country (with movement, peak, days), plus index.json
+data/history/<cc>/<date>.json  each day's chart as a list of song ids, kept forever
+data/songs/<nn>.json    every song ever charted (title, artist, artwork, first day seen)
 scripts/update_charts.py  refreshes data/charts from Apple
 .github/workflows/charts.yml  runs that script every day
 img/                    icon and share image
 manifest.webmanifest    home-screen install
 ```
 
-Apple's chart feed can't be read from a browser, so `scripts/update_charts.py` fetches it on a schedule, completes each song with a preview URL, length and local price from the iTunes Lookup API, and writes plain JSON the page loads from its own folder. A country whose feed fails keeps its previous chart. Search and price lookups run in the browser against `itunes.apple.com`, which allows it.
+Apple's chart feed can't be read from a browser, so `scripts/update_charts.py` fetches it on a schedule, completes each song with a preview URL, length and local price from the iTunes Lookup API, and writes plain JSON the page loads from its own folder. Each run also saves that day's order of song ids in `data/history/<cc>/` and records each song in `data/songs/` (split by the last two digits of its id), then works out every song's movement since the previous saved day, its peak and its days in the chart. A country whose feed fails keeps its previous chart and gets no history for that day. Search and price lookups run in the browser against `itunes.apple.com`, which allows it.
 
 ## Run it
 
