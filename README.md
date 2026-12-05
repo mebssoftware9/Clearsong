@@ -4,7 +4,7 @@
 
 Clearsong is a music search site. Search any song or open today's chart for your country, hear a 30-second preview, then play the song in full on an official service: Audiomack, Boomplay, Spotify, Apple Music, YouTube, YouTube Music or Deezer. It never hosts or copies music, so there is nothing pirated on it.
 
-Live site: https://mebssoftware9.github.io/Clearsong/
+Live site: https://clearsong-kappa.vercel.app/ (Vercel, redeploys on every push to `main`). Also on GitHub Pages: https://mebssoftware9.github.io/Clearsong/
 
 ## What it does
 
@@ -54,11 +54,16 @@ Then open http://localhost:8000. To refresh the charts yourself:
 python3 scripts/update_charts.py
 ```
 
-## Put it online (GitHub Pages)
+## Put it online
 
-1. Settings → Pages → Build and deployment → Source: **Deploy from a branch** → Branch: **main**, folder **/ (root)** → Save.
-2. Settings → Actions → General → Workflow permissions: **Read and write permissions**, so the daily chart update can commit.
-3. Actions → **Update charts** → **Run workflow** once to check it works. After that it runs every day at 05:17 UTC.
+**Vercel** (the main site): the project is imported from this repository, with Framework Preset *Other* and no build command, so every push to `main` deploys, including the daily chart commits.
+
+**GitHub Pages** (a second copy): Settings → Pages → Build and deployment → Source: **Deploy from a branch** → Branch: **main**, folder **/ (root)** → Save.
+
+**Daily charts** (needed for both):
+
+1. Settings → Actions → General → Workflow permissions: **Read and write permissions**, so the chart job can commit.
+2. Actions → **Update charts** → **Run workflow** once to check it works. After that it runs every day at 05:17 UTC.
 
 ## Adding a country
 
