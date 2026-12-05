@@ -4,209 +4,86 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clearsong</title>
+<meta name="description" content="Search any song, hear a 30-second preview, then play it in full on Audiomack, Boomplay, Spotify, Apple Music or YouTube. Daily charts for Nigeria, Ghana, Sierra Leone and more.">
+<meta name="theme-color" content="#2335ff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Clearsong: every song, and where to play it">
+<meta property="og:description" content="Search any song, hear a preview, then play it in full on the official services. Daily charts for Nigeria, Ghana, Sierra Leone and more.">
+<meta property="og:image" content="https://mebssoftware9.github.io/Clearsong/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-<style>
-/* VOICE everyday: a music search people use on their phones, plain and quick
-   IDEA a record shop's free bin where every sleeve has its licence printed on it
-   PICTURE the working search itself: results with generated sleeves, a player bar, the licence decoded beside it
-   COLOUR white ground, cobalt band, ink, lemon for play and the now-playing mark, tomato for "no"
-   TYPE Archivo expanded 800 for the name and headings, Archivo for text
-   LAYOUT cobalt header with search and pills; results left, now-playing card right (a sheet on phones); fixed player bar */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d18);--ink:light-dark(#0d1020,#eef0ff);--soft:light-dark(#575d78,#a7acc8);--line:light-dark(#e4e6f0,#252943);--card:light-dark(#f3f4fa,#151829);--band:light-dark(#2335ff,#1a239a);--blue:light-dark(#2335ff,#9aa5ff);--lemon:#ffe14a;--no:light-dark(#d93a1a,#ff7a5c);--field:light-dark(#ffffff,#0b0d18);--legal:light-dark(#ffe14a,#221f0c);--legalink:light-dark(#0d1020,#fff2a8);--barh:96px}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(var(--barh) + 24px)}
-a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
-svg{display:block}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.disp{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05}
-.top{background:var(--band);color:#fff;padding-bottom:28px}
-.nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,40px)}
-.logo{display:flex;align-items:center;gap:10px;font-size:22px;text-decoration:none;margin-right:auto}
-.nav a:not(.logo){font-weight:600;text-decoration:none;padding:10px 0}
-.nav a:not(.logo):hover{text-decoration:underline}
-h1{font-size:clamp(32px,5.4vw,52px);margin:0 0 12px;max-width:16ch;text-wrap:balance}
-.sub{margin:0 0 24px;color:#dfe3ff;max-width:60ch;font-size:17px}
-.sf{display:flex;gap:6px;background:var(--field);border-radius:14px;padding:6px;max-width:760px;border:1px solid light-dark(transparent,#3d46b8)}
-.sf label{display:flex;align-items:center;flex:1;gap:8px;padding-left:12px;color:var(--soft)}
-.sf input{flex:1;border:0;background:transparent;color:var(--ink);font:17px Archivo,system-ui,sans-serif;height:48px;outline:none}
-.sf button{background:var(--lemon);color:#0d1020;border:0;border-radius:10px;padding:0 22px;font-weight:700;min-height:48px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.pills button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:600}
-.pills button[aria-pressed=true]{background:var(--lemon);border-color:var(--lemon);color:#0d1020}
-.grid{display:block}
-.crate{display:none}
-@media(min-width:1000px){.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:48px}.nav{grid-column:1/-1}.crate{display:block;position:relative;height:330px;align-self:center}.sl{position:absolute;left:var(--x);top:var(--y);width:210px;height:210px;border-radius:6px;overflow:hidden;transform:rotate(var(--r));box-shadow:0 18px 40px rgba(0,0,20,.35)}.sl svg{width:100%;height:100%}.tag{position:absolute;right:4px;bottom:0;width:112px;height:112px;border-radius:50%;background:var(--lemon);color:#0d1020;display:grid;place-items:center;text-align:center;font-weight:800;font-stretch:112%;font-size:19px;line-height:1.05;padding:14px;transform:rotate(-10deg);box-shadow:0 8px 20px rgba(0,0,20,.3)}}
-.rhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.rhead h2{font-size:28px;margin:0}
-.count{color:var(--soft);font-size:15px}
-.mode{display:flex;gap:8px;align-items:baseline;color:var(--soft);font-size:14px;margin:6px 0 14px;max-width:70ch}
-.mode i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--soft);transform:translateY(-1px)}
-.mode.live i{background:var(--blue)}
-#list{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto 44px 44px;gap:14px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--line);border-radius:10px;cursor:pointer}
-.row:hover{background:var(--card)}
-.row.on{background:var(--card)}
-.row.on .tx b{color:var(--blue)}
-.cv{position:relative;width:56px;height:56px;border-radius:8px;overflow:hidden}
-.cv svg{width:100%;height:100%}
-.tx{display:grid;gap:1px}
-.tx b{font-weight:650;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tx span{color:var(--soft);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tx em{font-style:normal;font-size:13px;color:var(--soft);display:flex;gap:8px;align-items:center;margin-top:3px}
-.lic{font-weight:700;font-size:13px;color:var(--ink);border:1.5px solid currentColor;border-radius:6px;padding:0 6px;white-space:nowrap}
-.len{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pb,.db{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:0}
-.pb{background:var(--blue);color:light-dark(#fff,#0b0d18)}
-.db{border:1.5px solid var(--line);color:var(--ink);text-decoration:none}
-.db:hover{border-color:var(--ink)}
-.pb svg,.db svg{width:20px;height:20px}
-.eq{display:none;position:absolute;inset:auto 0 0 0;height:22px;padding:0 6px 5px;gap:3px;align-items:flex-end;background:linear-gradient(transparent,rgba(13,16,32,.7))}
-.row.on.playing .eq{display:flex}
-.eq i{width:4px;height:14px;background:var(--lemon);border-radius:1px;transform-origin:bottom;animation:eq .9s ease-in-out infinite alternate}
-.eq i:nth-child(2){animation-delay:-.3s}
-.eq i:nth-child(3){animation-delay:-.6s}
-@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
-.empty,.err{padding:28px 8px;color:var(--soft)}
-.err button{margin-top:10px;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;font-weight:600}
-.sk{height:76px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,transparent,var(--card),transparent);background-size:200% 100%}
-.np{background:var(--bg)}
-.npc{width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
-.npc svg{width:100%;height:100%}
-.np h3{font-size:26px;margin:16px 0 4px;text-wrap:balance}
-.np .by{margin:0;font-weight:600}
-.np .from{margin:2px 0 0;color:var(--soft);font-size:14px}
-.lbox{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.lbox .lic{font-size:15px;padding:2px 8px}
-.lbox p{margin:10px 0 12px;font-size:15px}
-.rights{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:0;font-size:15px}
-.rights dt,.rights dd{padding:7px 0;border-bottom:1px solid var(--line);margin:0}
-.rights dd{font-weight:700;text-align:right;color:var(--blue)}
-.rights dd.n{color:var(--no)}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);background:transparent}
-.btn.p{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0b0d18)}
-.btn svg{width:18px;height:18px}
-.credit{margin-top:14px;font-size:14px;color:var(--soft);overflow-wrap:anywhere}
-.x{display:none}
-.legal{background:var(--legal);color:var(--legalink)}
-.legal h2,.art h2{font-size:clamp(28px,4vw,40px);margin:0 0 20px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px 40px;margin-bottom:32px}
-.cols h3{font-size:19px;margin:0 0 6px}
-.cols p{margin:0;max-width:60ch}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent);vertical-align:top}
-th{font-weight:700}
-td:first-child{font-weight:700;white-space:nowrap}
-.art{background:var(--band);color:#fff}
-.art .cols p{color:#dfe3ff}
-footer{color:var(--soft);font-size:14px}
-footer p{margin:0 0 8px;max-width:80ch}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#0d1020;color:#fff;border-top:1px solid #262b49;padding:0 max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-#seek{-webkit-appearance:none;appearance:none;display:block;width:100%;height:18px;margin:0;background:transparent;cursor:pointer}
-#seek::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--lemon) var(--p,0%),#3a3f5e var(--p,0%))}
-#seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:var(--lemon);border:0}
-#seek::-moz-range-track{height:4px;border-radius:2px;background:#3a3f5e}
-#seek::-moz-range-progress{height:4px;border-radius:2px;background:var(--lemon)}
-#seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--lemon);border:0}
-.bin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;max-width:1240px;margin:0 auto}
-.meta{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;text-align:left;min-height:48px}
-.meta .cv{width:48px;height:48px;flex:none}
-.meta b{display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta span{display:block;color:#b8bdd9;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
-.ctr{display:flex;align-items:center;gap:2px}
-.ctr button,.ctr a{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:#fff;border-radius:50%}
-.ctr svg{width:22px;height:22px}
-.ctr #pp{width:52px;height:52px;background:var(--lemon);color:#0d1020;margin:0 4px}
-.ctr #pp svg{width:24px;height:24px}
-.toast{position:fixed;left:50%;bottom:calc(var(--barh) + 12px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px)}
-.toast.show{opacity:1}
-@media(min-width:900px){.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:44px;align-items:start}.np{position:sticky;top:20px}}
-@media(max-width:899px){.np{position:fixed;left:0;right:0;bottom:var(--barh);z-index:19;max-height:calc(100% - var(--barh) - 40px);overflow:auto;padding:20px 16px 24px;border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);transform:translateY(calc(100% + var(--barh) + 20px));transition:transform .25s ease,visibility .25s;visibility:hidden}.np.open{transform:none;visibility:visible}.np .npc{width:min(260px,70%);margin:0 auto}.x{display:grid;position:absolute;top:10px;right:10px;width:44px;height:44px;place-items:center;border:0;border-radius:50%;background:var(--card)}}
-@media(max-width:600px){.nav{gap:16px;margin-bottom:22px}.logo{font-size:20px}.nav a:not(.logo){font-size:15px}.sub{font-size:16px;margin-bottom:18px}.pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px -16px 0;padding:0 16px}.pills::-webkit-scrollbar{display:none}.pills button{flex:none;padding:0 16px}.mode{font-size:13px}.row{grid-template-columns:52px minmax(0,1fr) 44px 44px;gap:10px;padding:10px 0}.len{display:none}.cv{width:52px;height:52px}.ctr .hide{display:none}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;white-space:normal}.stack td::before{content:attr(data-l);font-weight:400}}
-@media(max-width:420px){.nav .opt{display:none}}
-@media(prefers-reduced-motion:reduce){.eq i{animation:none;transform:scaleY(.7)}.np{transition:none}}
-</style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="css/app.css">
 </head>
 <body>
 <header class="band top">
   <div class="wrap">
-    <nav class="nav">
-      <a class="logo disp" href="#top" id="top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#ffe14a"/><circle cx="15" cy="15" r="9.5" fill="none" stroke="#2335ff" stroke-width="1.2" opacity=".5"/><path d="M10 15.5l3.4 3.4L20.5 11" fill="none" stroke="#2335ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Clearsong</a>
-      <a href="#legal">Why it's legal</a>
+    <nav class="nav" aria-label="Site">
+      <a class="logo disp" href="./"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#ffe14a"/><circle cx="15" cy="15" r="9.5" fill="none" stroke="#2335ff" stroke-width="1.2" opacity=".5"/><path d="M10 15.5l3.4 3.4L20.5 11" fill="none" stroke="#2335ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Clearsong</a>
+      <a href="#how">How it works</a>
       <a href="#artists" class="opt">For artists</a>
     </nav>
     <div class="hero">
-    <h1 class="disp">Free music you're allowed to keep</h1>
-    <p class="sub">Every track here is public domain or Creative Commons, so downloading it is legal. Over 80,000 free releases from Internet Archive: independent labels, live shows, classical and audiobooks.</p>
-    <form class="sf" id="sf" role="search">
-      <label for="q"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg><span hidden>Search</span>
-        <input id="q" type="search" placeholder="Song, artist or book" autocomplete="off" enterkeyhint="search"></label>
-      <button type="submit">Search</button>
-    </form>
-    <div class="pills" id="pills" role="group" aria-label="Category"></div>
+      <h1 class="disp">Every song, and where to play it</h1>
+      <p class="sub">Search any song, hear a 30-second preview, then play it in full on Audiomack, Boomplay, Spotify, Apple Music or YouTube. Charts for Nigeria, Ghana, Sierra Leone and more, updated every day.</p>
+      <form class="sf" id="sf" role="search">
+        <label for="q"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg><span hidden>Search songs</span>
+          <input id="q" type="search" placeholder="Song or artist" autocomplete="off" enterkeyhint="search"></label>
+        <button type="submit">Search</button>
+      </form>
+      <div class="chips" id="chips"></div>
     </div>
     <div class="crate" id="crate" aria-hidden="true"></div>
   </div>
 </header>
 
-<main class="band">
+<main class="band" id="charts">
   <div class="wrap grid">
-    <section aria-labelledby="rtitle">
-      <div class="rhead"><h2 class="disp" id="rtitle">Featured</h2><span class="count" id="count"></span></div>
-      <p class="mode" id="mode"><i></i><span>Checking for a connection to Internet Archive…</span></p>
-      <ol id="list"></ol>
+    <section aria-labelledby="rtitle" id="res">
+      <div class="rhead">
+        <h2 class="disp" id="rtitle">Top songs</h2>
+        <label class="cty" id="ctyl"><span>Chart</span><select id="cty"></select></label>
+        <button class="back" id="back" type="button" hidden>Back to the chart</button>
+      </div>
+      <p class="mode" id="mode"><i></i><span>Loading the chart…</span></p>
+      <ol id="list"><li class="sk"></li><li class="sk"></li><li class="sk"></li><li class="sk"></li></ol>
+      <button class="more" id="more" type="button" hidden>Show the whole top 100</button>
     </section>
-    <aside class="np" id="np" aria-label="Now playing">
-      <button class="x" id="npx" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <aside class="np" id="np" aria-label="Song">
+      <button class="x" id="npx" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <div class="npc" id="npc"></div>
-      <h3 class="disp" id="npt"></h3>
-      <p class="by" id="npa"></p>
+      <h3 class="disp" id="npt">&nbsp;</h3>
+      <button class="artist" id="npa" type="button"></button>
       <p class="from" id="npf"></p>
-      <div class="lbox">
-        <a class="lic" id="npl" target="_blank" rel="noopener"></a>
-        <p id="nps"></p>
-        <dl class="rights" id="npr"></dl>
-      </div>
       <div class="acts">
-        <a class="btn p" id="npd" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download MP3</a>
-        <a class="btn" id="npsrc" target="_blank" rel="noopener">Source page</a>
-        <button class="btn" id="npcopy" type="button">Copy credit</button>
+        <button class="btn p" id="nppv" type="button">Play preview</button>
+        <button class="btn" id="npshare" type="button">Share</button>
       </div>
-      <p class="credit" id="npcr"></p>
+      <h4>Play the full song</h4>
+      <div class="svc" id="svc"></div>
+      <div class="embed" id="embedw">
+        <button class="btn wide" id="npembed" type="button" style="margin-top:8px">Play it here with Apple Music</button>
+        <p class="fine">Apple Music subscribers hear the whole song here; everyone else hears a preview.</p>
+      </div>
+      <h4>Keep it</h4>
+      <div id="keep"></div>
+      <p class="fine">Audiomack and Boomplay also let you save songs for offline listening inside their apps.</p>
     </aside>
   </div>
 </main>
 
-<section class="band legal" id="legal">
+<section class="band legal" id="how">
   <div class="wrap">
-    <h2 class="disp">How it stays legal</h2>
+    <h2 class="disp">How it works</h2>
     <div class="cols">
-      <div><h3>Only openly licensed sources</h3><p>Search covers four Internet Archive collections whose recordings were released under free licences: Netlabels (independent labels publishing under Creative Commons), the Live Music Archive (bands that allow fans to record and share their shows), Musopen (public-domain classical recordings) and LibriVox (volunteer readings of public-domain books). A result without a stated licence is dropped, except LibriVox, which is public domain throughout.</p></div>
-      <div><h3>Files stay at the source</h3><p>Clearsong copies nothing. Playing and downloading go straight to Internet Archive, which handles takedown requests for anything uploaded without permission. When an item is removed there, it is gone from Clearsong's search too.</p></div>
-      <div><h3>Every track shows its licence</h3><p>Each row carries its licence, and the card beside the player turns it into plain answers: can you share it, put it in a monetised video, remix it, and do you need to credit the artist. The credit line is ready to copy.</p></div>
-    </div>
-    <div class="scroll">
-      <table class="stack">
-        <thead><tr><th>Licence</th><th>Download and keep</th><th>Share copies</th><th>Use in a monetised video</th><th>Remix or edit</th><th>Credit the artist</th></tr></thead>
-        <tbody>
-          <tr><td>Public domain, CC0</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Not needed</td></tr>
-          <tr><td>CC BY</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Required</td></tr>
-          <tr><td>CC BY-SA</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes, under the same licence</td><td>Required</td></tr>
-          <tr><td>CC BY-NC</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes, not for profit</td><td>Required</td></tr>
-          <tr><td>CC BY-NC-SA</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes, not for profit, same licence</td><td>Required</td></tr>
-          <tr><td>CC BY-ND, BY-NC-ND</td><td>Yes</td><td>Yes, unchanged</td><td>No</td><td>No</td><td>Required</td></tr>
-        </tbody>
-      </table>
+      <div><h3>Previews come from Apple</h3><p>The 30-second previews and the artwork are Apple Music's, streamed from Apple each time you press play. Clearsong never stores or copies a song.</p></div>
+      <div><h3>Full songs play where artists get paid</h3><p>Every "Play the full song" button opens the song on an official service, where your stream counts for the artist. Apple Music subscribers can play the whole song right here, in Apple's own player.</p></div>
+      <div><h3>Downloads you can keep</h3><p>Buy the song on iTunes, or save it for offline listening in Audiomack or Boomplay. There is no free-download button, because free copies of these songs are the pirated ones.</p></div>
+      <div><h3>Charts updated every day</h3><p>Each chart is Apple Music's 100 most-played songs in that country, fetched every morning.</p></div>
     </div>
   </div>
 </section>
@@ -215,238 +92,32 @@ footer p{margin:0 0 8px;max-width:80ch}
   <div class="wrap">
     <h2 class="disp">For artists</h2>
     <div class="cols">
-      <div><h3>Get your music on Clearsong</h3><p>Upload it to Internet Archive with a Creative Commons licence and add it to the Netlabels collection, or release through a netlabel that does. It shows up in Clearsong search with your name and licence on every track.</p></div>
-      <div><h3>Choose what people may do</h3><p>CC BY lets anyone use your track with credit. Add NC to rule out commercial use, or ND to stop edits and remixes. Every licence still lets fans download and share it.</p></div>
-      <div><h3>Change your mind</h3><p>Change the licence or remove the item on Internet Archive. Search reads the archive live, so the change shows here straight away.</p></div>
+      <div><h3>Get your song on Clearsong</h3><p>Release it through any distributor that delivers to Apple Music, such as DistroKid, TuneCore or CD Baby. Once it is on Apple Music it shows up in Clearsong search, and in the charts when people play it.</p></div>
+      <div><h3>Make every button find you</h3><p>The Audiomack, Boomplay, Spotify and YouTube buttons search by song title and artist name, so release with the same title and spelling everywhere.</p></div>
     </div>
   </div>
 </section>
 
 <footer class="band">
   <div class="wrap">
-    <p><b>Clearsong</b> is a prototype. Music, recordings and readings belong to their creators and are shared under the licences shown on each track. Search and files come from Internet Archive.</p>
-    <p>The 12 featured tracks are credited on their rows. In preview mode they play as 30-second excerpts.</p>
+    <p><b>Clearsong</b> is an independent search site, not affiliated with Apple, Audiomack, Boomplay, Spotify, YouTube or Deezer. Charts, previews and artwork come from Apple Music. Song titles, artwork and recordings belong to their owners.</p>
+    <p>No accounts and no cookies: searches go straight from your browser to Apple's search service. The code is open on <a href="https://github.com/mebssoftware9/Clearsong">GitHub</a>.</p>
   </div>
 </footer>
 
 <div class="bar" id="bar">
   <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Position">
   <div class="bin">
-    <button class="meta" id="meta" type="button" aria-label="Show track details"><span class="cv" id="bcv"></span><span><b id="bt"></b><span id="bs"></span></span></button>
+    <button class="meta" id="meta" type="button" aria-label="Show song details"><span class="cv" id="bcv"></span><span><b id="bt">Pick a song</b><span id="bs">30-second previews</span></span></button>
     <div class="ctr">
       <button id="prev" class="hide" type="button" aria-label="Previous"></button>
       <button id="pp" type="button" aria-label="Play"></button>
       <button id="next" type="button" aria-label="Next"></button>
-      <a id="bdl" target="_blank" rel="noopener" aria-label="Download"></a>
+      <button id="full" type="button">Full song</button>
     </div>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
-
-<script>
-{
-const IC={
-  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
-  pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
-  prev:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="2.5" height="14" rx="1"/><path d="M19 6.2v11.6a1 1 0 0 1-1.55.83L9.3 13.2a1.4 1.4 0 0 1 0-2.4l8.15-5.43A1 1 0 0 1 19 6.2z"/></svg>',
-  next:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="16.5" y="5" width="2.5" height="14" rx="1"/><path d="M5 6.2v11.6a1 1 0 0 0 1.55.83l8.15-5.43a1.4 1.4 0 0 0 0-2.4L6.55 5.37A1 1 0 0 0 5 6.2z"/></svg>',
-  dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>'
-};
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const fmt=s=>{if(!isFinite(s)||s<0)return'–';s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
-const secs=v=>{if(v==null)return null;v=String(v);if(v.includes(':'))return v.split(':').reduce((a,p)=>a*60+(+p||0),0);const n=parseFloat(v);return isFinite(n)?n:null};
-
-const CAT={
-  all:{label:'All'},
-  music:{label:'Music',q:'mediatype:audio AND collection:netlabels AND licenseurl:*creativecommons*',src:'Netlabels'},
-  classical:{label:'Classical',q:'mediatype:audio AND collection:musopen',src:'Musopen'},
-  live:{label:'Live',q:'mediatype:etree AND licenseurl:*creativecommons*',src:'Live Music Archive'},
-  books:{label:'Audiobooks',q:'mediatype:audio AND collection:librivoxaudio',src:'LibriVox'}
-};
-const BY3='http://creativecommons.org/licenses/by/3.0/',SA3='http://creativecommons.org/licenses/by-sa/3.0/',CC0='http://creativecommons.org/publicdomain/zero/1.0/',PD='http://creativecommons.org/licenses/publicdomain/';
-const FEAT=[
-  [1,'NicolasFalcon-NicolasFalconaaahh011','01ReliableSource.mp3','Reliable Source','Nicolas Falcon','Nicolas Falcon (aaahh011)','music',BY3,157],
-  [9,'musopen-chopin','Nocturne Op. 27 no. 1 in C sharp minor.mp3','Nocturne in C sharp minor, Op. 27 No. 1','Frédéric Chopin','Musopen: The Complete Chopin Collection','classical',CC0,352],
-  [7,'harmonica_blues','harmonica_blues.mp3','Harmonica Blues','Larry Heyl','Harmonica Blues','live',BY3,83],
-  [3,'BLUnderwood_Geo_Sync_Deluxe','02_Apollo.mp3','Apollo','BLUnderwood','Geo-Sync Deluxe','music',BY3,306],
-  [12,'adventures_holmes','adventureholmes_01_doyle_64kb.mp3','A Scandal in Bohemia','Arthur Conan Doyle','The Adventures of Sherlock Holmes','books',PD,3906],
-  [5,'MNF022_DCM--Elevacion','02_DCM_-_Elevacion.mp3','Elevación','DCM','Elevación (MNF022)','music',SA3,407],
-  [2,'NicolasFalcon-NicolasFalconaaahh011','02TallOakTree.mp3','Tall Oak Tree','Nicolas Falcon','Nicolas Falcon (aaahh011)','music',BY3,205],
-  [8,'AllOverAgain_201707','02_Worthless.mp3','Worthless','Delta Legends','All Over Again','live',SA3,226],
-  [4,'JOAT022','01SpringI.mp3','Spring I','Memphis','The Four Seasons','music',SA3,277],
-  [10,'musopen-chopin','Ballade no. 1 - Op. 23.mp3','Ballade No. 1 in G minor, Op. 23','Frédéric Chopin','Musopen: The Complete Chopin Collection','classical',CC0,613],
-  [11,'twenty-four_hours_a_day_librivox','live_on_24_hours_01_bennett.mp3','The Daily Miracle','Arnold Bennett','How to Live on Twenty-Four Hours a Day','books',PD,446],
-  [6,'breaknorth','breaknorth_vbr.mp3','Break North','Deadman & Digi Hartatak','Break North','music',BY3,439]
-].map(([n,id,f,t,a,al,c,l,len])=>track({id,f,t,a,al,c,lic:lic(l,c),len,clip:'clips/'+String(n).padStart(2,'0')+'.mp3'}));
-
-function track(o){
-  const path=o.f.split('/').map(encodeURIComponent).join('/');
-  return {...o,key:o.id+'/'+o.f,dl:'https://archive.org/download/'+encodeURIComponent(o.id)+'/'+path,page:'https://archive.org/details/'+encodeURIComponent(o.id)};
-}
-function lic(url,c){
-  const u=norm(url);
-  if(!u)return c==='books'?{k:'Public domain',pd:1,url:'https://creativecommons.org/publicdomain/mark/1.0/'}:null;
-  const href=u.replace(/^http:/,'https:');
-  if(u.includes('publicdomain/zero'))return{k:'CC0',pd:1,url:href};
-  if(u.includes('publicdomain'))return{k:'Public domain',pd:1,url:href};
-  const m=u.match(/licenses\/([a-z-]+)\/?([\d.]+)?/);
-  if(!m||!m[1].startsWith('by'))return null;
-  const p=m[1];
-  return{k:'CC '+p.toUpperCase()+(m[2]?' '+m[2]:''),nc:p.includes('nc'),nd:p.includes('nd'),sa:p.includes('sa'),url:href};
-}
-function plain(L){
-  if(L.k==='CC0')return'The creator gave up every right to it. Use it however you like.';
-  if(L.pd)return'No one owns the copyright any more, so it is yours to use however you like.';
-  let s='The artist lets anyone download and share it, as long as you credit them';
-  if(L.nc&&L.nd)return s+', with no commercial use and no edits.';
-  if(L.nc)return s+' and don’t use it to make money.';
-  if(L.nd)return s+' and share it unchanged.';
-  if(L.sa)return s+'. Remixes must use the same licence.';
-  return s+'. You can use it in anything, even commercially.';
-}
-function rights(L){
-  return [['Download and keep','Yes',1],['Share copies',L.nd?'Yes, unchanged':'Yes',1],['Use in a monetised video',L.nc||L.nd?'No':'Yes',!(L.nc||L.nd)],['Remix or edit',L.nd?'No':L.sa?'Same licence':'Yes',!L.nd],['Credit the artist',L.pd?'Not needed':'Required',1]];
-}
-function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
-function cover(key,c){
-  let s=hash(key)%2147483646+1;const r=()=>(s=s*16807%2147483647)/2147483647;
-  const P=['#2335ff','#ffe14a','#ff5a36','#141729','#ff9ec7','#f1eee4'];
-  const i=Math.floor(r()*6),j=(i+1+Math.floor(r()*5))%6;let k=(j+1+Math.floor(r()*4))%6;if(k===i)k=(k+1)%6;
-  const bg=P[i],fg=P[j],ac=P[k];
-  if(c==='books'){
-    let x=8,o='';const cs=[fg,ac,P[(i+3)%6]];
-    while(x<80){const w=Math.min(9+r()*13,92-x),h=52+r()*34;o+=`<rect x="${x.toFixed(1)}" y="${(90-h).toFixed(1)}" width="${(w-2.5).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="${cs[Math.floor(r()*3)]}"/><rect x="${(x+2).toFixed(1)}" y="${(90-h+8).toFixed(1)}" width="${(w-6.5).toFixed(1)}" height="2.5" fill="${bg}" opacity=".45"/>`;x+=w}
-    return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${bg}"/>${o}<rect y="90" width="100" height="10" fill="${fg}"/></svg>`;
-  }
-  const cx=(50+(r()-.5)*36).toFixed(1),cy=(50+(r()-.5)*36).toFixed(1),R=34+r()*10;
-  let g='';for(let n=0;n<5;n++)g+=`<circle cx="${cx}" cy="${cy}" r="${(R-5-n*4.2).toFixed(1)}" fill="none" stroke="${bg}" stroke-opacity=".28" stroke-width=".8"/>`;
-  return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${bg}"/><circle cx="${(+cx+4).toFixed(1)}" cy="${(+cy+5).toFixed(1)}" r="${R.toFixed(1)}" fill="#000" opacity=".18"/><circle cx="${cx}" cy="${cy}" r="${R.toFixed(1)}" fill="${fg}"/>${g}<path d="M${cx} ${cy}L${(+cx+R).toFixed(1)} ${cy}A${R.toFixed(1)} ${R.toFixed(1)} 0 0 0 ${cx} ${(+cy-R).toFixed(1)}Z" fill="#fff" opacity=".12"/><circle cx="${cx}" cy="${cy}" r="${(R*.36).toFixed(1)}" fill="${ac}"/><circle cx="${cx}" cy="${cy}" r="2.6" fill="${bg}"/></svg>`;
-}
-
-let live=false,cat='all',shown=FEAT,queue=FEAT,idx=0,cur=FEAT[0],ctl=null,timer=0;
-const au=new Audio();au.preload='none';
-const src=t=>!live&&t.clip?t.clip:t.dl;
-
-$('#pills').innerHTML=Object.entries(CAT).map(([k,v])=>`<button type="button" data-c="${k}" aria-pressed="${k===cat}">${v.label}</button>`).join('');
-$('#prev').innerHTML=IC.prev;$('#next').innerHTML=IC.next;$('#bdl').innerHTML=IC.dl;$('#pp').innerHTML=IC.play;
-
-function render(list,title){
-  shown=list;$('#rtitle').textContent=title;
-  $('#count').textContent=list.length?list.length+(list.length===1?' track':' tracks'):'';
-  if(!list.length){$('#list').innerHTML=`<li class="empty">${live?'Nothing on Internet Archive matched. Try fewer words or another category.':'No match among the 12 featured tracks. Try chopin, blues or holmes.'}</li>`;return}
-  $('#list').innerHTML=list.map((t,i)=>`<li class="row${t.key===cur.key?' on':''}${t.key===cur.key&&!au.paused?' playing':''}" data-i="${i}">
-    <div class="cv">${cover(t.al+'|'+t.a,t.c)}<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
-    <div class="tx"><b>${esc(t.t)}</b><span>${esc(t.a)} · ${esc(t.al)}</span><em><span class="lic">${esc(t.lic.k)}</span>${esc(CAT[t.c].label)}</em></div>
-    <span class="len">${fmt(t.len)}</span>
-    <button class="pb" type="button" data-act="play" aria-label="Play ${esc(t.t)}">${t.key===cur.key&&!au.paused?IC.pause:IC.play}</button>
-    <a class="db" href="${esc(t.dl)}" target="_blank" rel="noopener" aria-label="Download ${esc(t.t)}">${IC.dl}</a></li>`).join('');
-}
-function sync(){
-  const on=!au.paused;
-  $('#pp').innerHTML=on?IC.pause:IC.play;$('#pp').setAttribute('aria-label',on?'Pause':'Play');
-  document.querySelectorAll('.row').forEach(r=>{const t=shown[+r.dataset.i],me=t&&t.key===cur.key;r.classList.toggle('on',me);r.classList.toggle('playing',me&&on);const b=r.querySelector('.pb');if(b)b.innerHTML=me&&on?IC.pause:IC.play});
-}
-function showNow(){
-  const t=cur,L=t.lic;
-  $('#npc').innerHTML=cover(t.al+'|'+t.a,t.c);$('#bcv').innerHTML=cover(t.al+'|'+t.a,t.c);
-  $('#npt').textContent=t.t;$('#npa').textContent=t.a;
-  $('#npf').textContent=t.al+' · from '+CAT[t.c].src+' via Internet Archive';
-  $('#npl').textContent=L.k;$('#npl').href=L.url;$('#nps').textContent=plain(L);
-  $('#npr').innerHTML=rights(L).map(([a,b,y])=>`<dt>${a}</dt><dd class="${y?'':'n'}">${b}</dd>`).join('');
-  $('#npd').href=t.dl;$('#npsrc').href=t.page;$('#bdl').href=t.dl;
-  $('#npcr').textContent=credit(t);$('#bt').textContent=t.t;time();
-}
-const credit=t=>`“${t.t}” by ${t.a}, ${t.lic.k}, via Internet Archive: ${t.page}`;
-function time(){
-  const d=isFinite(au.duration)&&au.duration>0?au.duration:(live||!cur.clip?cur.len:30);
-  const c=au.src?au.currentTime:0,p=d?Math.min(100,c/d*100):0;
-  $('#seek').value=Math.round(p*10);$('#seek').style.setProperty('--p',p+'%');
-  $('#bs').textContent=fmt(c)+' / '+fmt(d)+(!live&&cur.clip?' preview':'')+' · '+cur.a;
-}
-function play(i,list){
-  if(list)queue=list;idx=i;cur=queue[i];
-  au.src=src(cur);au.play().catch(()=>toast('Tap play to start'));showNow();sync();
-}
-function toggle(){if(!au.src)return play(idx);au.paused?au.play().catch(()=>toast('This file would not play')):au.pause()}
-function step(d){const n=idx+d;if(n>=0&&n<queue.length)play(n);else if(d<0){au.currentTime=0}}
-let tt=0;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2600)}
-
-au.addEventListener('play',sync);au.addEventListener('pause',sync);
-au.addEventListener('timeupdate',time);au.addEventListener('loadedmetadata',time);
-au.addEventListener('ended',()=>{if(idx<queue.length-1)play(idx+1);else sync()});
-au.addEventListener('error',()=>{if(au.src){toast('That file would not play. Try Download.');sync()}});
-$('#seek').addEventListener('input',e=>{if(au.src&&isFinite(au.duration))au.currentTime=e.target.value/1000*au.duration;else e.target.value=0});
-$('#pp').onclick=toggle;$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
-$('#list').addEventListener('click',e=>{
-  if(e.target.closest('a'))return;const r=e.target.closest('.row');if(!r)return;
-  const i=+r.dataset.i,t=shown[i];if(t.key===cur.key&&au.src)toggle();else play(i,shown);
-});
-const np=$('#np'),wide=matchMedia('(min-width:900px)');
-$('#meta').onclick=()=>{if(wide.matches)np.scrollIntoView({behavior:'smooth',block:'start'});else np.classList.toggle('open')};
-$('#npx').onclick=()=>np.classList.remove('open');
-document.addEventListener('keydown',e=>{if(e.key==='Escape')np.classList.remove('open')});
-$('#npcopy').onclick=async()=>{try{await navigator.clipboard.writeText(credit(cur));toast('Credit copied')}catch(e){toast('Copy is blocked here; select the line below')}};
-const barRO=new ResizeObserver(()=>document.documentElement.style.setProperty('--barh',$('#bar').offsetHeight+'px'));barRO.observe($('#bar'));
-
-$('#pills').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#pills button').forEach(x=>x.setAttribute('aria-pressed',x===b));run()});
-$('#sf').addEventListener('submit',e=>{e.preventDefault();clearTimeout(timer);run();$('#q').blur()});
-$('#q').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(run,live?450:0)});
-
-async function getJSON(url,signal){const r=await fetch(url,{signal});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
-function local(q){
-  const w=norm(q).split(/\s+/).filter(Boolean);
-  return FEAT.filter(t=>(cat==='all'||t.c===cat)&&w.every(x=>norm(t.t+' '+t.a+' '+t.al+' '+CAT[t.c].label).includes(x)));
-}
-const PREF=['VBR MP3','320Kbps MP3','256Kbps MP3','192Kbps MP3','128Kbps MP3','MP3','64Kbps MP3'];
-function mp3s(files){
-  const by={};
-  for(const f of files){const r=PREF.indexOf(f.format);if(r<0||!/\.mp3$/i.test(f.name))continue;const stem=f.name.replace(/(_64kb|_vbr)?\.mp3$/i,'');if(!by[stem]||r<by[stem].r)by[stem]={...f,r}}
-  return Object.values(by).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
-}
-const catOf=d=>{const c=[].concat(d.collection||[]);return c.includes('librivoxaudio')?'books':c.includes('musopen')?'classical':d.mediatype==='etree'||c.includes('etree')?'live':'music'};
-const one=v=>Array.isArray(v)?v.join(', '):v;
-async function remote(q,signal){
-  const base=cat==='all'?'('+['music','classical','live','books'].map(k=>'('+CAT[k].q+')').join(' OR ')+')':CAT[cat].q;
-  const w=q.replace(/[+\-&|!(){}\[\]^"~*?:\\\/]/g,' ').replace(/\b(AND|OR|NOT)\b/g,' ').trim().replace(/\s+/g,' ');
-  const p=new URLSearchParams({q:base+(w?` AND (title:(${w}) OR creator:(${w}))`:''),rows:'12',output:'json'});
-  ['identifier','title','creator','licenseurl','collection','mediatype'].forEach(f=>p.append('fl[]',f));p.append('sort[]','downloads desc');
-  const docs=(await getJSON('https://archive.org/advancedsearch.php?'+p,signal)).response.docs;
-  const fs=await Promise.allSettled(docs.map(d=>getJSON('https://archive.org/metadata/'+encodeURIComponent(d.identifier)+'/files',signal)));
-  const out=[];
-  docs.forEach((d,i)=>{
-    if(fs[i].status!=='fulfilled')return;const c=catOf(d),L=lic(one(d.licenseurl),c);if(!L)return;
-    for(const f of mp3s(fs[i].value.result||[]).slice(0,3)){
-      const t=String(f.title||f.name.replace(/\.mp3$/i,'').replace(/[_]+/g,' ')).replace(/^\d{1,3}\s*[-.]?\s+/,'');
-      out.push(track({id:d.identifier,f:f.name,t,a:one(f.creator||f.artist||d.creator)||'Unknown artist',al:one(d.title)||d.identifier,c,lic:L,len:secs(f.length)}));
-    }
-  });
-  return out;
-}
-async function run(){
-  const q=$('#q').value.trim(),title=q?`Results for “${q}”`:cat==='all'?'Featured':CAT[cat].label;
-  if(ctl)ctl.abort();
-  if(!live||(!q&&cat==='all'))return render(local(q),title);
-  ctl=new AbortController();const my=ctl,to=setTimeout(()=>my.abort(),20000);
-  $('#rtitle').textContent=title;$('#count').textContent='Searching…';
-  $('#list').innerHTML='<li class="sk"></li>'.repeat(5);
-  try{render(await remote(q,my.signal),title)}
-  catch(e){if(my!==ctl)return;$('#count').textContent='';$('#list').innerHTML='<li class="err">Internet Archive did not answer in time.<br><button type="button" id="retry">Try again</button></li>';$('#retry').onclick=run}
-  finally{clearTimeout(to)}
-}
-function setMode(){
-  const m=$('#mode');m.classList.toggle('live',live);
-  m.querySelector('span').textContent=live?'Live: searching Internet Archive and playing whole tracks. Each search shows the top 12 releases, up to 3 tracks each.':'Preview: this page is offline here, so it searches the 12 featured tracks and plays 30-second clips. On a web host it searches Internet Archive live and plays whole tracks.';
-}
-render(FEAT,'Featured');showNow();
-$('#crate').innerHTML=FEAT.slice(0,5).map((t,i)=>`<div class="sl" style="--r:${[-14,-6,2,9,16][i]}deg;--x:${i*34}px;--y:${[34,14,2,16,38][i]}px">${cover(t.al+'|'+t.a,t.c)}</div>`).join('')+'<span class="tag">Free to keep</span>';
-(async()=>{
-  const c=new AbortController(),to=setTimeout(()=>c.abort(),5000);
-  try{const d=await getJSON('https://archive.org/advancedsearch.php?q=identifier%3Aharmonica_blues&fl%5B%5D=identifier&rows=1&output=json',c.signal);live=!!d.response}catch(e){live=false}
-  clearTimeout(to);setMode();time();
-})();
-}
-</script>
+<script src="js/app.js"></script>
 </body>
 </html>
